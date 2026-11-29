@@ -1,0 +1,11 @@
+kind = "workshop"
+name = "packt"
+title = "Packt"
+project = "packt"
+network = "workshop-packt"
+workflow_label = "packt_quarantine_bgp"
+cascade_prefix = "packt-cascade-"
+scenario_prefix = "packt-"
+evidence_query = '{device="{device}",peer_address="{peer}"} != "license"'
+silence_hints = ["Workshop", "workshop"]
+schema_file = "infrahub/schema.yml"
