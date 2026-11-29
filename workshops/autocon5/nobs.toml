@@ -1,0 +1,11 @@
+kind = "workshop"
+name = "autocon5"
+title = "AutoCon5"
+project = "autocon5"
+network = "workshop-autocon5"
+workflow_label = "autocon5_quarantine_bgp"
+cascade_prefix = "autocon5-cascade-"
+scenario_prefix = "autocon5-"
+evidence_query = '{device="{device}"} != "license" |~ "(bgp|BGP|neighbor|session|route|ipv4-unicast|{peer})"'
+silence_hints = ["Workshop", "workshop", "autocon"]
+schema_file = "infrahub/schema.yml"
