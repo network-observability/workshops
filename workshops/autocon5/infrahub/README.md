@@ -53,6 +53,7 @@ A network device. Source of identity for everything else in the workshop.
 | `maintenance` | `Boolean`, default `false` | The maintenance gate. Toggled by `nobs autocon5 maintenance --device <name> --state` / `--clear`; the policy in `automation/workshop_sdk.py` skips action when this is true. |
 | `site_name` | `Text`, optional | Cosmetic — surfaced in evidence bundles and RCA prompts. |
 | `role` | `Text`, optional | Same — cosmetic enrichment. |
+| `kind` | `Text`, optional | Device platform kind (e.g. `nokia_srlinux`), shown by tools that read the SoT. |
 
 Relationships:
 - `interfaces` → many `WorkshopInterface` (component)

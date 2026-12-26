@@ -166,16 +166,21 @@ def _upsert_device(client: Any, name: str, node: dict[str, Any]) -> tuple[Any, b
         device.maintenance.value = bool(node.get("maintenance", False))
         device.site_name.value = node.get("site", "lab")
         device.role.value = node.get("role", "edge")
+        if "kind" in node:
+            device.kind.value = node["kind"]
         device.save()
         return device, False
-    device = client.create(
-        kind="WorkshopDevice",
-        name=name,
-        asn=node.get("asn"),
-        maintenance=bool(node.get("maintenance", False)),
-        site_name=node.get("site", "lab"),
-        role=node.get("role", "edge"),
-    )
+    data = {
+        "name": name,
+        "asn": node.get("asn"),
+        "maintenance": bool(node.get("maintenance", False)),
+        "site_name": node.get("site", "lab"),
+        "role": node.get("role", "edge"),
+    }
+    if "kind" in node:
+        data["kind"] = node["kind"]
+    # create() takes the node type as `kind=`, so the `kind` attribute must go through `data`.
+    device = client.create(kind="WorkshopDevice", data=data)
     device.save()
     return device, True
 

@@ -18,6 +18,7 @@ prefixes:
 
 nodes:
   srl1:
+    kind: nokia_srlinux
     asn: 65101
     interfaces:
       - name: ethernet-1/1

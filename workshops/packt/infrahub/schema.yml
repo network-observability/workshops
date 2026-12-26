@@ -43,6 +43,10 @@ nodes:
         kind: Text
         optional: true
         description: Cosmetic role label (e.g. "edge", "spine"), surfaced in evidence bundles.
+      - name: kind
+        kind: Text
+        optional: true
+        description: Device platform kind (e.g. "nokia_srlinux"), shown by tools that read the source of truth.
     relationships:
       - name: interfaces
         peer: WorkshopInterface
